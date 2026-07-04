@@ -229,7 +229,7 @@ export async function translateParagraphs(input, options = {}) {
     throw new Error(provider.missingKeyError);
   }
 
-  const paragraphs = Array.isArray(input.paragraphs) ? input.paragraphs.map(String) : [];
+  const paragraphs = Array.isArray(input.paragraphs) ? input.paragraphs.map((p) => (typeof p === "string" ? p : p?.text ?? String(p))) : [];
   if (paragraphs.length === 0) {
     return [];
   }

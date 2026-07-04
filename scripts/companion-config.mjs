@@ -7,6 +7,11 @@ function clean(value) {
   return String(value ?? "").replaceAll("\r", "").replaceAll("\n", "").trim();
 }
 
+function isPlaceholder(value) {
+  const v = clean(value);
+  return !v || v.startsWith("<") && v.endsWith(">");
+}
+
 export function envValue(key, fallback = "") {
   return process.env[key] ?? fallback;
 }
@@ -87,7 +92,7 @@ export function loadLocalSettings(envPath = ENV_PATH) {
 
 export function maskSecret(value) {
   const text = clean(value);
-  if (!text) {
+  if (!text || isPlaceholder(text)) {
     return "Not configured";
   }
   if (text.length <= 10) {
@@ -103,7 +108,7 @@ export function statusForSettings(settings) {
     translationConfigured: Boolean(normalized.translationApiKey),
     translationProvider: normalized.translationProvider,
     translationModel: normalized.translationModel,
-    obsidianConfigured: Boolean(normalized.obsidianPath),
-    notionConfigured: Boolean(normalized.notionToken && normalized.notionPageId)
+    obsidianConfigured: Boolean(normalized.obsidianPath) && !isPlaceholder(normalized.obsidianPath),
+    notionConfigured: Boolean(normalized.notionToken && normalized.notionPageId) && !isPlaceholder(normalized.notionToken),
   };
 }

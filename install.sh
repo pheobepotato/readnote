@@ -36,6 +36,18 @@ Readnote is installed.
    - Click Load unpacked
    - Select: $INSTALL_DIR/dist
 
+   Tip: $INSTALL_DIR is a hidden folder (starts with ".").
+   In the file picker, press Cmd+Shift+. (macOS) or Ctrl+H (Linux)
+   to show hidden folders. Or just drag this folder from Finder.
+
+EOF
+
+# Auto-open the dist folder in Finder on macOS
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  open "$INSTALL_DIR/dist" 2>/dev/null || true
+fi
+
+cat <<EOF
 For a fork, run with:
 READNOTE_REPO_URL=https://github.com/yourname/readnote.git bash install.sh
 EOF

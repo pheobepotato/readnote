@@ -24,7 +24,9 @@ import { getContextForText } from "./text";
 import {
   createTranslationBatches,
   createTranslationRecord,
+  isReadableTranslationElement,
   isUsableTranslationText,
+  translationElementSelector,
   translationBlockKey,
   uniqueTranslationBlocks,
   type TranslationBlock
@@ -720,16 +722,12 @@ function isReadableBlock(element: HTMLElement): boolean {
   }
 
   const text = element.innerText.trim();
-  if (element.matches("h1, h2")) {
-    return text.length >= 8;
-  }
-
-  return text.length >= 50;
+  return isReadableTranslationElement(element.tagName, text.length);
 }
 
 function collectTranslationBlocks(sourceId: string): Array<TranslationBlock & { element: HTMLElement }> {
   return uniqueTranslationBlocks(
-    Array.from(document.querySelectorAll<HTMLElement>("h1, h2, p"))
+    Array.from(document.querySelectorAll<HTMLElement>(translationElementSelector()))
       .filter(isReadableBlock)
       .map((element) => {
       const text = element.innerText.trim();

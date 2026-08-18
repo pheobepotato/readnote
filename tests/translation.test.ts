@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
 import {
   createTranslationBatches,
+  isReadableTranslationElement,
   isUsableTranslationText,
+  translationElementSelector,
   translationRecordId,
   uniqueTranslationBlocks
 } from "../src/content/translation";
 
 describe("content translation planning", () => {
+  it("includes all headings and list items so formatted article content is sent for translation", () => {
+    expect(translationElementSelector().split(", ")).toEqual(["h1", "h2", "h3", "h4", "h5", "h6", "p", "li"]);
+    expect(isReadableTranslationElement("H3", 20)).toBe(true);
+  });
+
   it("keeps all untranslated blocks and prioritizes the first block for fast feedback", () => {
     const blocks = Array.from({ length: 26 }, (_, index) => ({
       key: `block_${index}`,

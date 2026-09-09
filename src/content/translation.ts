@@ -11,6 +11,14 @@ export type TranslationBatchOptions = {
   batchSize?: number;
 };
 
+export function translationElementSelector(): string {
+  return "h1, h2, h3, h4, h5, h6, p, li";
+}
+
+export function isReadableTranslationElement(tagName: string, textLength: number): boolean {
+  return /^h[1-6]$/.test(tagName.toLowerCase()) ? textLength >= 8 : textLength >= 50;
+}
+
 export function translationRecordId(sourceId: string, text: string): string {
   return `tr_${stableHash(`${sourceId}\n${text}`)}`;
 }

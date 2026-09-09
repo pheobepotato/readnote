@@ -73,3 +73,7 @@ npm run audit:secrets
 ## Privacy
 
 Readnote is local-first. Highlights and page translation cache stay in Chrome local storage. Excerpts sync only to destinations you configure. Translation sends paragraph text to the model provider you choose. See [docs/privacy.md](docs/privacy.md).
+
+## License
+
+Readnote is open source under the [MIT License](LICENSE). Copyright © 2026 [pheobepotato](https://github.com/pheobepotato).
